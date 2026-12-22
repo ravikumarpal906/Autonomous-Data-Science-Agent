@@ -166,29 +166,3 @@ python -m benchmark.planted_leakage
 | `wine_quality` (held-out) | Regression | 178 x 14 | Bundled `sklearn` Wine (BSD-3-Clause) |
 
 ---
-
-## 8. Limits & Honest Failures
-
-- **Tabular only:** Version 1 supports classification and regression on tabular CSVs up to 50 MB (no images, raw NLP, or time-series forecasting).
-- **Sensitivity vs. Specificity tradeoff:** Critic Check 6 (`too_good_to_be_true`) intentionally pauses for human review on legitimately near-perfect datasets (`heart_disease` at `0.9924` AUC).
-- **Discrete numeric regression targets:** Targets with `<= 10` integer values (`wine_quality` proxy) are inferred as classification unless overridden.
-- **No external prediction-time oracle:** The Reporter explicitly documents in *"What I Could Not Verify"* that domain knowledge is still needed to confirm features are available at inference time.
-
----
-
-## 9. Tech Stack
-
-- **Orchestration & Tools:** Python 3.11, LangGraph, Pydantic v2, MCP Python SDK (`mcp.server.mcpserver`)
-- **LLMs & Tracing:** Anthropic Claude / OpenAI (with deterministic offline `mock` mode), LangSmith, MLflow
-- **ML & Explainability:** pandas, NumPy, scikit-learn, XGBoost, LightGBM, SHAP, Matplotlib
-- **Web & Packaging:** FastAPI, Uvicorn, Streamlit, Docker, Docker Compose, pytest, GitHub Actions
-
----
-
-## 10. Resume Bullets (Measured Numbers)
-
-- Built an autonomous multi-agent data science system (**LangGraph, MCP, Docker, MLflow, FastAPI, Streamlit**) that automates profiling, cleaning, modeling, SHAP explainability, and grounded reporting from a CSV and plain-English goal.
-- Engineered a **Critic agent with 6 deterministic Python leakage checks**; across **30 planted-leak tests** on 6 datasets, it caught **23/30** leaks overall (**12/12** on hidden target copies & noisy copies vs. **0/12** without the Critic).
-- Benchmarked on **12 tabular datasets** against a Dummy baseline and an AutoML search rival on identical 80/20 splits: completed **10/12** autonomously with zero human help and matched or outperformed the AutoML rival on **6/12** datasets.
-- Isolated AI-generated scripts in **network-disabled Docker sandboxes** (`--network none`, `2 GB` RAM, `2 CPUs`, `120s` timeout, read-only `/data`) with AST safety scanning and human-in-the-loop approval gates.
-- Implemented reproducible runs (fixed `seed=42`, SHA-256 CSV fingerprints, saved scripts, MLflow logging, and automated report-number verification).
