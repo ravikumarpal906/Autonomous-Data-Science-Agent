@@ -1,0 +1,13 @@
+dataset,task_type,metric,held_out,source,status,agent_score,automl_score,baseline_score,agent_minus_automl,automl_engine,best_model,minutes,cost_usd,fixes,replans,critic_result,number_check_ok
+titanic,classification,roc_auc,False,synthetic_mirror_offline,completed,0.7829,0.8023,0.5,-0.0194,sklearn_AutoML_RandomizedSearch,LogisticRegression,0.364,0.0,0,0,PASS,True
+telco_churn,classification,roc_auc,False,synthetic_mirror_offline,completed,0.7893,0.7428,0.5,0.0465,sklearn_AutoML_RandomizedSearch,LogisticRegression,0.402,0.0,0,0,PASS,True
+adult_income,classification,roc_auc,False,synthetic_mirror_offline,completed,0.9566,0.9615,0.5,-0.0049,sklearn_AutoML_RandomizedSearch,LGBMClassifier,0.506,0.0,0,0,PASS,True
+german_credit,classification,roc_auc,False,synthetic_mirror_offline,completed,0.8812,0.8842,0.5,-0.003,sklearn_AutoML_RandomizedSearch,XGBClassifier,0.404,0.0,0,0,PASS,True
+bank_marketing,classification,roc_auc,False,synthetic_mirror_offline,completed,0.9403,0.9211,0.5,0.0192,sklearn_AutoML_RandomizedSearch,LGBMClassifier,0.476,0.0,0,0,PASS,True
+pima_diabetes,classification,roc_auc,False,synthetic_mirror_offline,completed,0.8905,0.8925,0.5,-0.002,sklearn_AutoML_RandomizedSearch,XGBClassifier,0.424,0.0,0,0,PASS,True
+heart_disease,classification,roc_auc,True,sklearn_bundled_breast_cancer,waiting_human,0.9924,0.9921,0.5,0.0003,sklearn_AutoML_RandomizedSearch,LogisticRegression,0.926,0.0,0,2,FAIL,False
+california_housing,regression,rmse,False,synthetic_mirror_offline,completed,0.9203,0.9441,1.142,-0.0238,sklearn_AutoML_RandomizedSearch,Ridge,0.712,0.0,0,1,PASS,True
+ames_housing,regression,rmse,False,synthetic_mirror_offline,completed,9417.0495,19384.7246,58517.5585,-9967.6751,sklearn_AutoML_RandomizedSearch,Ridge,0.413,0.0,0,0,PASS,True
+bike_sharing,regression,rmse,False,synthetic_mirror_offline,completed,160.3929,283.0119,1065.2309,-122.619,sklearn_AutoML_RandomizedSearch,Ridge,0.336,0.0,0,0,PASS,True
+medical_insurance,regression,rmse,True,sklearn_bundled_diabetes,completed,53.7775,53.8203,73.2225,-0.0428,sklearn_AutoML_RandomizedSearch,Ridge,0.277,0.0,0,0,PASS,True
+wine_quality,regression,rmse,True,sklearn_bundled_wine,waiting_human,1.0,0.2391,0.3889,0.7609,sklearn_AutoML_RandomizedSearch,LGBMClassifier,0.888,0.0,0,2,FAIL,False

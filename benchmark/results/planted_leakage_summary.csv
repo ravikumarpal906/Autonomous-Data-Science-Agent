@@ -1,0 +1,6 @@
+leak_type,caught_with_critic,caught_without_critic,with_critic_pct,without_critic_pct
+copy,6 / 6,0 / 6,100.0,0.0
+noisy_copy,6 / 6,0 / 6,100.0,0.0
+future_column,4 / 6,0 / 6,66.7,0.0
+id_leak,6 / 6,6 / 6,100.0,100.0
+duplicate_leak,1 / 6,0 / 6,16.7,0.0
